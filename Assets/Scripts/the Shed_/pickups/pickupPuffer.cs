@@ -4,7 +4,7 @@ using System.Collections;
 [CreateAssetMenu(fileName = "pickupPuffer", menuName = "Pufferfish Pickup")]
 public class PickupPuffer : ScriptableObject
 {
-    // put variables here lolololololol
+    // put variables here
 
     private void Awake()
     {
@@ -23,19 +23,14 @@ public class PickupPuffer : ScriptableObject
         
     }
 
-    void Blow()
+    private IEnumerator Blow()
     {
-        return;
+        yield return new WaitForSeconds(1);
     }
 
     private IEnumerator Despawn()
     {
         yield return new WaitForSeconds(6);
         
-    }
-
-    private void OnTriggerEnter()
-    {
-        return;
     }
 }
