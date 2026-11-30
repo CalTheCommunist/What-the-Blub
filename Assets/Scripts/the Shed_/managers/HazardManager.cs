@@ -1,15 +1,13 @@
 using UnityEngine;
-using UnityEngine.Pool;
+using System.Collections;
 
 public class HazardManager : MonoBehaviour
 {
-    void Start()
-    {
-        
-    }
+    private GameObject haz_StrongFlow;
+    private GameObject haz_Blowhole;
 
-    void Update()
+    private void Awake()
     {
-        
+        return;
     }
 }
