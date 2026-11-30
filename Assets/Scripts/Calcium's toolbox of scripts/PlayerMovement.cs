@@ -11,7 +11,6 @@ public class PlayerMovement : MonoBehaviour
     public float deceleration = 30f;
     private float targetSpeed;
     private float currentSpeed;
-    private float maxSpeed = 17f;
     public bool isRamming;
     public bool BeingKnockedBack;
     private float RamStunTime = 2f;
