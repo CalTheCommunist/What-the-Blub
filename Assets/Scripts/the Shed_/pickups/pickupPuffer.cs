@@ -1,11 +1,10 @@
 using UnityEngine;
+using System.Collections;
 
 [CreateAssetMenu(fileName = "pickupPuffer", menuName = "Pufferfish Pickup")]
 public class PickupPuffer : ScriptableObject
 {
-    // once again these are just placeholders
-    public float A;
-    public float B;
+    // put variables here lolololololol
 
     private void Awake()
     {
@@ -19,7 +18,23 @@ public class PickupPuffer : ScriptableObject
         }
     }
 
+    private void OnEnable()
+    {
+        
+    }
+
     void Blow()
+    {
+        return;
+    }
+
+    private IEnumerator Despawn()
+    {
+        yield return new WaitForSeconds(6);
+        
+    }
+
+    private void OnTriggerEnter()
     {
         return;
     }
