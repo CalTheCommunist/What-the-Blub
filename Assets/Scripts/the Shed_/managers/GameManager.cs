@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Pool;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using System.Linq;
@@ -10,22 +9,12 @@ public class GameManager : MonoBehaviour
     // very important to the game
     [Tooltip("calls GameManager to use one of its functions")]
     public static GameManager call;
-    [Tooltip("GameManager reference to Pistol Shrimp GameObject")]
-    public GameObject pickup_PistolRef;
-    [Tooltip("GameManager reference to Pufferfish GameObject")]
-    public GameObject pickup_PufferRef;
 
     // player references
     public List<PlayerMovement> playerRefList = new List<PlayerMovement>{};
 
     // game control variables
     public bool GameStarted;
-
-    // object pools for pickups
-    // maybe move pooling to its own manager?
-    private ObjectPool<GameObject> pistolPool;
-    private ObjectPool<GameObject> pufferPool;
-    private readonly int poolPickupCap = 8;
 
     private void Awake()
     {
