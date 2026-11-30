@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 8410249626132961316}
   - component: {fileID: 3312345632842025078}
   - component: {fileID: 5430476006476312717}
+  - component: {fileID: 6258537098177055793}
   m_Layer: 0
   m_Name: player
   m_TagString: Player
@@ -309,7 +310,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2d6d54f084d59c48a195ca4ad3101dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 17.36
+  moveSpeed: 39
   acceleration: 30
   deceleration: 30
   isRamming: 0
@@ -333,3 +334,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ramMechanic
   _ramcollider: {fileID: 7962646359934196891}
+--- !u!114 &6258537098177055793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5450682461070739220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 0, g: 0, b: 0, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
