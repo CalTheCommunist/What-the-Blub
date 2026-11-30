@@ -1913,15 +1913,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Radius
-      value: 0.9366178
+      value: 0.58643436
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Center.x
-      value: -0.009147786
+      value: 0.018532282
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Center.y
-      value: -0.44999996
+      value: -0.30063602
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Center.z
@@ -2072,8 +2072,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a604a784c7292841836ebaf1bec3eff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  pickup_PistolRef: {fileID: 0}
-  pickup_PufferRef: {fileID: 0}
   playerRefList: []
   GameStarted: 0
 --- !u!4 &1244354435
@@ -2241,15 +2239,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Radius
-      value: 0.9366178
+      value: 0.58643436
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Center.x
-      value: -0.009147786
+      value: 0.018532282
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Center.y
-      value: -0.44999996
+      value: -0.30063602
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Center.z
@@ -3585,15 +3583,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Radius
-      value: 0.9366178
+      value: 0.58643436
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Center.x
-      value: -0.009147786
+      value: 0.018532282
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Center.y
-      value: -0.44999996
+      value: -0.30063602
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Center.z
@@ -3724,15 +3722,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Radius
-      value: 0.9366178
+      value: 0.58643436
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Center.x
-      value: -0.009147786
+      value: 0.018532282
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Center.y
-      value: -0.44999996
+      value: -0.30063602
       objectReference: {fileID: 0}
     - target: {fileID: 2453245929104315089, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Center.z
