@@ -46,11 +46,11 @@ public class PlayerMovement : MonoBehaviour
         {
             MovePlayer();
         }
-        if(currentSpeed >= maxSpeed)
+        if(currentSpeed >= moveSpeed - 10f)
         {
             isRamming = true;
         }
-        else if(currentSpeed != maxSpeed) 
+        else if(currentSpeed != moveSpeed - 10f)    
         {
         
             isRamming = false;
