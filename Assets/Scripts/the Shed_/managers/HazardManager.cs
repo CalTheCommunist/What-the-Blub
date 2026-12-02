@@ -1,10 +1,10 @@
 using UnityEngine;
-using System.Collections;
 
 public class HazardManager : MonoBehaviour
 {
-    private GameObject haz_StrongFlow;
-    private GameObject haz_Blowhole;
+    [SerializeField] private GameObject haz_StrongFlow;
+    [SerializeField] private GameObject haz_Blowhole;
+    [SerializeField] private GameObject haz_Japanspecial; // you know what this means, don't lie :3
 
     private void Awake()
     {

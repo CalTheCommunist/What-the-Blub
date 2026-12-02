@@ -1,12 +1,12 @@
 using UnityEngine;
 
-public abstract class StageHazard : MonoBehaviour
+public abstract class Hazard : MonoBehaviour
 {
-    [Tooltip("the box collider for triggering the hazard")]
-    [SerializeField] protected BoxCollider m_triggerbox;
+    //private BoxCollider triggerbox;
+    // gonna figure inheritance out more later
 
-    void Start()
-    {
-        Debug.Log("i am a stage hazard");
-    }
+    /// <summary>
+    /// Define the function of a hazard. Must be protected as well or else compile error
+    /// </summary>
+    protected abstract void HazardFunc();
 }

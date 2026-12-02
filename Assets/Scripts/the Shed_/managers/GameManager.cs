@@ -11,7 +11,7 @@ public class GameManager : MonoBehaviour
     public static GameManager call;
 
     // player references
-    public List<PlayerMovement> playerRefList = new List<PlayerMovement>{};
+    public List<PlayerMovement> playerRefList = new(){};
 
     // game control variables
     public bool GameStarted;
@@ -49,18 +49,6 @@ public class GameManager : MonoBehaviour
         return GamepadCount;
     }
 
-    public void LoadMainGame()
-    {
-        SceneManager.LoadScene("MainScene");
-        GameStarted = true;
-    }
-
-    public void LoadMainMenu()
-    {
-        SceneManager.LoadScene("MainMenu");
-        GameStarted = false;
-    }
-
     private void FixedUpdate()
     {
         if (playerRefList.Count == 4)
@@ -74,6 +62,16 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void LoadMainGame()
+    {
+        SceneManager.LoadScene("MainScene");
+        GameStarted = true;
+    }
+    public void LoadMainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+        GameStarted = false;
+    }
     public void QuitTheGame()
     {
         Debug.Log("Don't come back. *door slams shut*");
