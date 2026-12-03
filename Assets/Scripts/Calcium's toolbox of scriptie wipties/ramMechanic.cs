@@ -6,11 +6,12 @@ public class ramMechanic : MonoBehaviour
     private PlayerMovement _playerMovement;
     private PlayerMovement _OtherPLayerMovement;
     Vector3 pushDir;
-    private bool canRam;
+    [SerializeField]private bool canRam;
 
 
     private float CDbase = 4f;
     private float Cooldown;
+    [SerializeField]private GameObject RamEffect;
 
     void Start()
     {
@@ -19,6 +20,7 @@ public class ramMechanic : MonoBehaviour
         _playerMovement = GetComponent<PlayerMovement>();
         
         _ramcollider.enabled = false;
+        RamEffect.gameObject.SetActive(false);
     }
 
    
@@ -35,9 +37,11 @@ public class ramMechanic : MonoBehaviour
         //cooldown functionality
         if (canRam == false)
         {
+            _playerMovement.isRamming = false;
             Cooldown = Cooldown - Time.deltaTime;
             if(Cooldown <= 0)
             {
+            RamEffect.SetActive(false);
                 canRam =true;
                 Cooldown = CDbase;
             }
@@ -52,10 +56,12 @@ public class ramMechanic : MonoBehaviour
             {
                 if (other.TryGetComponent<PlayerMovement>(out PlayerMovement otherMovement))
                 {
+                    RamEffect.SetActive(true);
                     _OtherPLayerMovement = other.GetComponent<PlayerMovement>();
                     pushDir = this.transform.forward;
                     _OtherPLayerMovement.KnockBack(10, pushDir);
                     otherMovement.BeingKnockedBack = true;
+                    canRam = false;
                     
                 }
                 else
