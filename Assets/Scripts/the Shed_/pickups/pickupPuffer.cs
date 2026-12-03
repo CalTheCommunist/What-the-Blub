@@ -4,17 +4,15 @@ using System.Collections;
 [CreateAssetMenu(fileName = "PufferPickupClone", menuName = "Pufferfish Pickup")]
 public class PickupPuffer : ScriptableObject
 {
-    // put variables here
-    private bool isPickedUp;
-    private bool isUsed;
+    private enum UseStates {Unused, Held, Used, Nil}
+    private UseStates UseState = UseStates.Nil;
 
     private void Awake()
     {
         if(GameManager.call.GameStarted == true)
         {
             Debug.Log("puffer A");
-            isPickedUp = false;
-            isUsed = false;
+            UseState = UseStates.Unused;
         }
         else
         {
@@ -22,21 +20,47 @@ public class PickupPuffer : ScriptableObject
         }
     }
 
+    private void OnEnable()
+    {
+        GameManager.call.spawnedPuffers.Add(this);
+        switch (UseState)
+        {
+            case UseStates.Unused:
+                Despawn();
+                break;
+            case UseStates.Held:
+                break;
+            case UseStates.Used:
+                UnhandMe();
+                break;
+            default:
+                break;
+        }
+    }
+
     private IEnumerator Blow()
     {
         yield return new WaitForSeconds(1);
+        UseState = UseStates.Used;
+    }
+
+    private void UnhandMe()
+    {
+        // code for forcibly making the player remove the pickup
+        Debug.Log("unhand me you lobotomite");
     }
 
     private IEnumerator Despawn()
     {
-        if (isPickedUp == false)
+        if (UseState != UseStates.Used && UseState != UseStates.Held)
         {
             yield return new WaitForSeconds(6);
+            GameManager.call.spawnedPuffers.Remove(this);
             Destroy(this);
         }
-        else if (isPickedUp == true && isUsed == true)
+        else
         {
-            // code to forceibly make the player drop the pickup
+            yield return null;
         }
     }
 }

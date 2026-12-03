@@ -6,12 +6,17 @@ using System.Collections.Generic;
 
 public class GameManager : MonoBehaviour
 {
-    // very important to the game
-    [Tooltip("calls GameManager to use one of its functions")]
+    [Tooltip("calls GameManager to use one part of it")]
     public static GameManager call;
 
     // player references
     public List<PlayerMovement> playerRefList = new(){};
+
+    // pickup references
+    [SerializeField] private ScriptableObject pufferItem;
+    [SerializeField] private ScriptableObject pistolItem;
+    public List<ScriptableObject> spawnedPuffers = new() {};
+    public List<ScriptableObject> spawnedPistols = new() {};
 
     // game control variables
     public bool GameStarted;
@@ -51,15 +56,42 @@ public class GameManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (playerRefList.Count == 4)
+        if (GameStarted == true)
         {
-            return;
+            if (Time.timeSinceLevelLoad <= 5f)
+            {
+                CoinFlip();
+                if(CoinFlip() == 1)
+                {
+                    Instantiate(pufferItem);
+                }
+                else if(CoinFlip() == 0)
+                {
+                    return;
+                }
+                else
+                {
+                    return;
+                }
+            }
+
+            if (playerRefList.Count == 4)
+            {
+                return;
+            }
+            else if(playerRefList.Count == 1)
+            {
+                SceneManager.LoadScene("VictoryScene");
+                GameStarted = false;
+            }
         }
-        else if(playerRefList.Count == 1)
-        {
-            SceneManager.LoadScene("VictoryScene");
-            GameStarted = false;
-        }
+    }
+
+    private int CoinFlip()
+    {
+        var rnd = Random.Range(0, 2);
+        int result = Mathf.RoundToInt(rnd);
+        return result;
     }
 
     public void LoadMainGame()

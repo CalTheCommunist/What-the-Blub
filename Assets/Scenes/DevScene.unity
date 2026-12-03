@@ -1451,6 +1451,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   playerRefList: []
+  pufferItem: {fileID: 0}
+  pistolItem: {fileID: 0}
+  spawnedPuffers: []
+  spawnedPistols: []
   GameStarted: 0
 --- !u!4 &1976776795
 Transform:
