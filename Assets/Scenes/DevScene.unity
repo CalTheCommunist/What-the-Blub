@@ -1091,7 +1091,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 450a825708372e846881edc5956e8fe0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HazardManager
-  haz_StrongFlow: {fileID: 282950865139706799}
+  haz_StrongFlow: {fileID: 0}
   haz_Blowhole: {fileID: 0}
   haz_Japanspecial: {fileID: 0}
   haz_TheWorm: {fileID: 0}
@@ -1505,11 +1505,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 646037154}
   m_SourcePrefab: {fileID: 100100000, guid: fe4fc788366cf4b449bfa409c8e3d3cb, type: 3}
---- !u!1 &282950865139706799 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5806866266793149931, guid: adfdc852a6a9fc245b6238d69d162042, type: 3}
-  m_PrefabInstance: {fileID: 282950865139706798}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
