@@ -47,6 +47,7 @@ public class PickupPuffer : ScriptableObject
     private void UnhandMe()
     {
         // code for forcibly making the player remove the pickup
+        Debug.Log("unhand me you lobotomite");
     }
 
     private IEnumerator Despawn()

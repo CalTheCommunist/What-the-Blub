@@ -14,4 +14,9 @@ public class HazardManager : MonoBehaviour
     {
         return;
     }
+
+    private void SetStrongFlow()
+    {
+
+    }
 }

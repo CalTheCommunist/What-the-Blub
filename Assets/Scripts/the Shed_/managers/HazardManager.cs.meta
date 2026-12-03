@@ -1,2 +1,15 @@
 fileFormatVersion: 2
 guid: 450a825708372e846881edc5956e8fe0
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - haz_StrongFlow: {fileID: 5806866266793149931, guid: adfdc852a6a9fc245b6238d69d162042, type: 3}
+  - haz_Blowhole: {instanceID: 0}
+  - haz_Japanspecial: {instanceID: 0}
+  - haz_TheWorm: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
