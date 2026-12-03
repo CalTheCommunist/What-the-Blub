@@ -9,6 +9,7 @@ public class DeathBoxManager : MonoBehaviour
         m_killerbox = GetComponent<BoxCollider>();
     }
 
+    // the only thing this manages is disabling players if they fall off
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Player"))

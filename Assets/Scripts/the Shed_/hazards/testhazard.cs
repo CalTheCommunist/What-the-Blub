@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class testhazard : Hazard
+public class Testhazard : Hazard
 {
-    protected override void HazardFunc()
+    protected override void HazardFunc(BoxCollider triggerBox)
     {
 
     }
