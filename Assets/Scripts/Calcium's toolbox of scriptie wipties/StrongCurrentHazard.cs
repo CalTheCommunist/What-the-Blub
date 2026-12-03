@@ -8,21 +8,11 @@ public class StrongCurrentHazard : MonoBehaviour
     private GameObject PlayerObject;
     private Rigidbody playerRB;
     
-    void Start()
-    {
-        
-    }
-
-    
-    void Update()
-    {
-      
-    }
     private void OnTriggerStay(Collider other)
     {
-        if (other.CompareTag("player"))
+        if (other.CompareTag("Player"))
         {
-            PlayerObject = other.GetComponent<GameObject>();
+            PlayerObject = other.gameObject;
             if (!players.Contains(PlayerObject))
             {
                 players.Add(PlayerObject);
@@ -38,5 +28,13 @@ public class StrongCurrentHazard : MonoBehaviour
     {
         playerRB = Person.GetComponent<Rigidbody>();
         playerRB.AddForce(0, 0, 0.5f);
+    }
+    private void OnTriggerExit(Collider other)
+    {
+        PlayerObject = other.gameObject;
+        if (players.Contains(PlayerObject))
+        {
+            players.Remove(PlayerObject);
+        }
     }
 }
