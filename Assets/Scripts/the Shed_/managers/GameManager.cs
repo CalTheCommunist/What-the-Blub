@@ -13,10 +13,10 @@ public class GameManager : MonoBehaviour
     public List<PlayerMovement> playerRefList = new(){};
 
     // pickup references
-    [SerializeField] private ScriptableObject pufferItem;
-    [SerializeField] private ScriptableObject pistolItem;
-    public List<ScriptableObject> spawnedPuffers = new() {};
-    public List<ScriptableObject> spawnedPistols = new() {};
+    [SerializeField] private PickupPuffer pufferItem;
+    [SerializeField] private PickupPistol pistolItem;
+    public List<PickupPuffer> spawnedPuffers = new() {};
+    public List<PickupPistol> spawnedPistols = new() {};
 
     // game control variables
     public bool GameStarted;
@@ -63,7 +63,8 @@ public class GameManager : MonoBehaviour
                 CoinFlip();
                 if(CoinFlip() == 1)
                 {
-                    Instantiate(pufferItem);
+                    Debug.Log("it is supposed to spawn pufferfish but it is broken rn");
+//                    Instantiate(pufferItem);
                 }
                 else if(CoinFlip() == 0)
                 {

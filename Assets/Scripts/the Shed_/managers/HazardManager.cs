@@ -21,16 +21,16 @@ public class HazardManager : MonoBehaviour
     {
         if(GameManager.call.GameStarted == true)
         {
-            InvokeRepeating(nameof(SetStrongFlow), 8, 5);
-        }
-        else
-        {
-            return;
+            InvokeRepeating(nameof(SetStrongFlow), 5, 1);
+            Debug.Log(haz_StrongFlow.activeSelf);
         }
     }
 
-    private void SetStrongFlow()
+    private IEnumerator SetStrongFlow()
     {
-        haz_StrongFlow.SetActive(!haz_StrongFlow.activeSelf);
+        Debug.Log("it should be enabled");
+        haz_StrongFlow.SetActive(true);
+        yield return new WaitForSecondsRealtime(3);
+        haz_StrongFlow.SetActive(false);
     }
 }

@@ -4,9 +4,10 @@ using System.Collections.Generic;
 
 public class StrongCurrentHazard : MonoBehaviour
 {
-    private List<GameObject> players = new(){ };
+    [SerializeField] private List<GameObject> players = new(){};
     private GameObject PlayerObject;
     private Rigidbody playerRB;
+    [SerializeField] private float PushForce = 100f;
     
     private void OnTriggerStay(Collider other)
     {
@@ -27,7 +28,7 @@ public class StrongCurrentHazard : MonoBehaviour
     private void Push(GameObject Person)
     {
         playerRB = Person.GetComponent<Rigidbody>();
-        playerRB.AddForce(0, 0, 0.5f);
+        playerRB.AddForce(-PushForce, 0, 0);
     }
     private void OnTriggerExit(Collider other)
     {
