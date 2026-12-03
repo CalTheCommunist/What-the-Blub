@@ -1206,6 +1206,56 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 47f7731ae3d961e43a83fc23f68914d3, type: 3}
+--- !u!1 &1120624626
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1120624628}
+  - component: {fileID: 1120624627}
+  m_Layer: 0
+  m_Name: HazardManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1120624627
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1120624626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 450a825708372e846881edc5956e8fe0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HazardManager
+  haz_StrongFlow: {fileID: 282950865139706799}
+  haz_Blowhole: {fileID: 0}
+  haz_Japanspecial: {fileID: 0}
+  haz_TheWorm: {fileID: 0}
+  list_Worms: []
+  list_Geysers: []
+--- !u!4 &1120624628
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1120624626}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 85, y: 0, z: 27}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1711647078
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1599,6 +1649,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 646037154}
   m_SourcePrefab: {fileID: 100100000, guid: fe4fc788366cf4b449bfa409c8e3d3cb, type: 3}
+--- !u!1 &282950865139706799 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5806866266793149931, guid: adfdc852a6a9fc245b6238d69d162042, type: 3}
+  m_PrefabInstance: {fileID: 282950865139706798}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1617,3 +1672,4 @@ SceneRoots:
   - {fileID: 524238770}
   - {fileID: 598376223}
   - {fileID: 594161598}
+  - {fileID: 1120624628}
