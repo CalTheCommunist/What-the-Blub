@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using System.Linq;
 using System.Collections.Generic;
+using System.Collections;
 
 public class GameManager : MonoBehaviour
 {
@@ -20,6 +21,10 @@ public class GameManager : MonoBehaviour
 
     // game control variables
     public bool GameStarted;
+    private Scene CurrentScene;
+    private string CurrentSceneName;
+    public string DesiredScene;
+    public string GameScene = "MainScene";
 
     private void Awake()
     {
@@ -33,7 +38,6 @@ public class GameManager : MonoBehaviour
             // if more than one instance then destroy other instances
             call = this;
         }
-        GameStarted = false;
     }
 
     private void DeviceChange(InputDevice inputDevice, InputDeviceChange inputChange)
@@ -56,23 +60,34 @@ public class GameManager : MonoBehaviour
 
     private void FixedUpdate()
     {
+        StartCoroutine(GetCurrentScene());
+        if(CurrentSceneName == DesiredScene)
+        {
+            GameStarted = true;
+        }
+        else
+        {
+            GameStarted = false;
+        }
+
         if (GameStarted == true)
         {
-            if (Time.timeSinceLevelLoad <= 5f)
+            if (Time.timeSinceLevelLoad <= 5f || CurrentSceneName == DesiredScene)
             {
                 CoinFlip();
-                if(CoinFlip() == 1)
-                {
-                    Debug.Log("it is supposed to spawn pufferfish but it is broken rn");
-//                    Instantiate(pufferItem);
-                }
-                else if(CoinFlip() == 0)
+                if (CoinFlip() == 1)
                 {
                     return;
+                    //                    Instantiate(pufferItem);
                 }
-                else
+                else if (CoinFlip() == 0)
                 {
                     return;
+                    //                    Instantiate(pistolItem);
+                }
+                else if (CoinFlip() != 0 && CoinFlip() != 1)
+                {
+                    Debug.LogWarning("coin flip hit result that is neither 1 or 0");
                 }
             }
 
@@ -80,7 +95,7 @@ public class GameManager : MonoBehaviour
             {
                 return;
             }
-            else if(playerRefList.Count == 1)
+            else if (playerRefList.Count == 1)
             {
                 SceneManager.LoadScene("VictoryScene");
                 GameStarted = false;
@@ -88,9 +103,16 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private IEnumerator GetCurrentScene()
+    {
+        CurrentScene = SceneManager.GetActiveScene();
+        CurrentSceneName = CurrentScene.name;
+        yield return new WaitForSeconds(30f);
+    }
+
     private int CoinFlip()
     {
-        var rnd = Random.Range(0, 2);
+        var rnd = Random.Range(-1, 2);
         int result = Mathf.RoundToInt(rnd);
         return result;
     }
@@ -98,12 +120,10 @@ public class GameManager : MonoBehaviour
     public void LoadMainGame()
     {
         SceneManager.LoadScene("MainScene");
-        GameStarted = true;
     }
     public void LoadMainMenu()
     {
         SceneManager.LoadScene("MainMenu");
-        GameStarted = false;
     }
     public void QuitTheGame()
     {

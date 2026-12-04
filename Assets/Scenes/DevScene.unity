@@ -617,6 +617,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 6678c99d2cb473c4fa6fd5393f1cb84d, type: 2}
+    - target: {fileID: 5430476006476312717, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
+      propertyPath: RamEffect
+      value: 
+      objectReference: {fileID: 6534737727204085608, guid: d6d9f7f3c3e6dfc429c1479a4d6e5f09, type: 3}
     - target: {fileID: 5450682461070739220, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Name
       value: player4
@@ -781,6 +785,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 6678c99d2cb473c4fa6fd5393f1cb84d, type: 2}
+    - target: {fileID: 5430476006476312717, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
+      propertyPath: RamEffect
+      value: 
+      objectReference: {fileID: 6534737727204085608, guid: d6d9f7f3c3e6dfc429c1479a4d6e5f09, type: 3}
     - target: {fileID: 5450682461070739220, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Name
       value: player4 (1)
@@ -945,6 +953,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 6678c99d2cb473c4fa6fd5393f1cb84d, type: 2}
+    - target: {fileID: 5430476006476312717, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
+      propertyPath: RamEffect
+      value: 
+      objectReference: {fileID: 6534737727204085608, guid: d6d9f7f3c3e6dfc429c1479a4d6e5f09, type: 3}
     - target: {fileID: 5450682461070739220, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: m_Name
       value: player4 (2)
@@ -1494,6 +1506,8 @@ MonoBehaviour:
   spawnedPuffers: []
   spawnedPistols: []
   GameStarted: 1
+  DesiredScene: DevScene
+  GameScene: MainScene
 --- !u!4 &1976776795
 Transform:
   m_ObjectHideFlags: 0
