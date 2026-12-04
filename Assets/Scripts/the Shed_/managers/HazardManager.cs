@@ -17,15 +17,15 @@ public class HazardManager : MonoBehaviour
     {
         if(GameManager.call.GameStarted == true)
         {
-            InvokeRepeating(nameof(SetStrongFlow), 5, 1);
-            Debug.Log(haz_StrongFlow.activeSelf);
+            StartCoroutine(SetStrongFlow());
         }
     }
 
     private IEnumerator SetStrongFlow()
     {
+        yield return new WaitForSecondsRealtime(8f);
         haz_StrongFlow.SetActive(true);
-        yield return new WaitForSecondsRealtime(3);
+        yield return new WaitForSecondsRealtime(4f);
         haz_StrongFlow.SetActive(false);
     }
 }
