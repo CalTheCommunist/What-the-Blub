@@ -1494,6 +1494,7 @@ MonoBehaviour:
   spawnedPuffers: []
   spawnedPistols: []
   GameStarted: 1
+  DesiredScene: DevScene
 --- !u!4 &1976776795
 Transform:
   m_ObjectHideFlags: 0

@@ -9,13 +9,9 @@ public class HazardManager : MonoBehaviour
     [SerializeField] private GameObject haz_Japanspecial; // you know what this means, don't lie :3
     [SerializeField] private GameObject haz_TheWorm;
 
+    //NOTE: manually fill each list, otherwise NullReferenceException
     public List<GameObject> list_Worms = new() { };
     public List<GameObject> list_Geysers = new() { };
-
-    private void Awake()
-    {
-        return;
-    }
 
     private void FixedUpdate()
     {
@@ -28,7 +24,6 @@ public class HazardManager : MonoBehaviour
 
     private IEnumerator SetStrongFlow()
     {
-        Debug.Log("it should be enabled");
         haz_StrongFlow.SetActive(true);
         yield return new WaitForSecondsRealtime(3);
         haz_StrongFlow.SetActive(false);
