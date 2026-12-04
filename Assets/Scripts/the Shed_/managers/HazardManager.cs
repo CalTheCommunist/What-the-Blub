@@ -27,5 +27,6 @@ public class HazardManager : MonoBehaviour
         haz_StrongFlow.SetActive(true);
         yield return new WaitForSecondsRealtime(4f);
         haz_StrongFlow.SetActive(false);
+        yield return new WaitForSecondsRealtime(4f);
     }
 }
