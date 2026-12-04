@@ -76,20 +76,27 @@ public class GameManager : MonoBehaviour
             // don't do anything except the coin and pickup instantiation in here
             if (Time.timeSinceLevelLoad <= 5f)
             {
-                Task<int> coin = Task.Run(() => {
-                    int side = Random.Range(0, 1);
+                Task<int> coin = Task.Run(async () => {
+                    int side;
+                    System.Random rand = new();
+                    side = rand.Next(-1, 2);
                     Mathf.RoundToInt(side);
-                    return side; });
+                    await Task.Delay(3000);
+                    return side; }
+                );
+
                 await coin;
                 if (coin.Result == 1)
                 {
                     Debug.Log("coin hit heads");
                     //Instantiate(pufferItem);
+                    await Task.Delay(5000);
                 }
                 else if (coin.Result == 0)
                 {
                     Debug.Log("coin hit tails");
                     //Instantiate(pistolItem);
+                    await Task.Delay(5000);
                 }
             }
 
@@ -111,14 +118,6 @@ public class GameManager : MonoBehaviour
         CurrentSceneName = CurrentScene.name;
         yield return new WaitForSeconds(30f);
     }
-
-/*    private async Task<int> CoinFlip()
-    {
-        var rnd = Random.Range(0, 1);
-        int result = Mathf.RoundToInt(rnd);
-        await Task.Delay(1000);
-        return result;
-    }*/
 
     public void LoadMainGame()
     {
