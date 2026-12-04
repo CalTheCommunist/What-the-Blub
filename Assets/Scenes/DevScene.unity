@@ -1636,6 +1636,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 594161599}
     m_Modifications:
     - target: {fileID: 167692496630779533, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 167692496630779533, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
       propertyPath: stopAction
       value: 1
       objectReference: {fileID: 0}
@@ -1708,8 +1712,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3490944818083155715, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3490944818083155715, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
       propertyPath: stopAction
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6177271356233188085, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
+      propertyPath: looping
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6177271356233188085, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
       propertyPath: stopAction
@@ -1967,7 +1979,7 @@ MonoBehaviour:
   m_NotificationBehavior: 0
   m_MaxPlayerCount: 4
   m_AllowJoining: 1
-  m_JoinBehavior: 0
+  m_JoinBehavior: 2
   m_PlayerJoinedEvent:
     m_PersistentCalls:
       m_Calls: []
