@@ -119,6 +119,33 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &85975684 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+  m_PrefabInstance: {fileID: 889862731}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &85975685
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 85975684}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2f42c790c88cf584795494ad21067d15, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -206,7 +233,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0.2785533, y: 0.6499293, z: -0.27856475, w: 0.6499244}
-  m_LocalPosition: {x: 42.8, y: 69.1, z: -6.4}
+  m_LocalPosition: {x: 75.87, y: 38.04, z: -24.56}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -432,6 +459,96 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &889862731
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 88.48213
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 30.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 7.2988296
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+      propertyPath: m_Name
+      value: Animatedmanta-rog
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 85975685}
+    - targetCorrespondingSourceObject: {fileID: 1962408004173340513, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1696749837}
+  m_SourcePrefab: {fileID: 100100000, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+--- !u!1 &1696749835 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1962408004173340513, guid: 210502fbf4d3d7a4e83012697fc868ee, type: 3}
+  m_PrefabInstance: {fileID: 889862731}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1696749837
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696749835}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: c0488ee4e2ff0814681cf2778fd34ff0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1775659115
 GameObject:
   m_ObjectHideFlags: 0
@@ -574,15 +691,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2975198919369718634, guid: c907242d28a8ad941b212488a85d9698, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2975198919369718634, guid: c907242d28a8ad941b212488a85d9698, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2975198919369718634, guid: c907242d28a8ad941b212488a85d9698, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2975198919369718634, guid: c907242d28a8ad941b212488a85d9698, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -610,3 +727,4 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 1775659119}
   - {fileID: 4625943817962716070}
+  - {fileID: 889862731}
