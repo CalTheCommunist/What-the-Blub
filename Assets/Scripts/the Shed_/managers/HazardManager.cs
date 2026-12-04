@@ -23,10 +23,7 @@ public class HazardManager : MonoBehaviour
 
     private IEnumerator SetStrongFlow()
     {
-        yield return new WaitForSecondsRealtime(8f);
-        haz_StrongFlow.SetActive(true);
-        yield return new WaitForSecondsRealtime(4f);
-        haz_StrongFlow.SetActive(false);
+        haz_StrongFlow.SetActive(!haz_StrongFlow.activeSelf);
         yield return new WaitForSecondsRealtime(4f);
     }
 }

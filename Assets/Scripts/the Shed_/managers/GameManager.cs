@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 using System.Linq;
 using System.Collections.Generic;
 using System.Collections;
+using System.Threading.Tasks;
 
 public class GameManager : MonoBehaviour
 {
@@ -58,7 +59,7 @@ public class GameManager : MonoBehaviour
         return GamepadCount;
     }
 
-    private void FixedUpdate()
+    private async void FixedUpdate()
     {
         StartCoroutine(GetCurrentScene());
         if(CurrentSceneName == DesiredScene)
@@ -72,22 +73,23 @@ public class GameManager : MonoBehaviour
 
         if (GameStarted == true)
         {
-            if (Time.timeSinceLevelLoad <= 5f || CurrentSceneName == DesiredScene)
+            // don't do anything except the coin and pickup instantiation in here
+            if (Time.timeSinceLevelLoad <= 5f)
             {
-                CoinFlip();
-                if (CoinFlip() == 1)
+                Task<int> coin = Task.Run(() => {
+                    int side = Random.Range(0, 1);
+                    Mathf.RoundToInt(side);
+                    return side; });
+                await coin;
+                if (coin.Result == 1)
                 {
-                    return;
-                    //                    Instantiate(pufferItem);
+                    Debug.Log("coin hit heads");
+                    //Instantiate(pufferItem);
                 }
-                else if (CoinFlip() == 0)
+                else if (coin.Result == 0)
                 {
-                    return;
-                    //                    Instantiate(pistolItem);
-                }
-                else if (CoinFlip() != 0 && CoinFlip() != 1)
-                {
-                    Debug.LogWarning("coin flip hit result that is neither 1 or 0");
+                    Debug.Log("coin hit tails");
+                    //Instantiate(pistolItem);
                 }
             }
 
@@ -110,12 +112,13 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(30f);
     }
 
-    private int CoinFlip()
+/*    private async Task<int> CoinFlip()
     {
-        var rnd = Random.Range(-1, 2);
+        var rnd = Random.Range(0, 1);
         int result = Mathf.RoundToInt(rnd);
+        await Task.Delay(1000);
         return result;
-    }
+    }*/
 
     public void LoadMainGame()
     {
