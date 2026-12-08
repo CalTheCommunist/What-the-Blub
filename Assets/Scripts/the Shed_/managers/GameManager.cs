@@ -2,23 +2,21 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using System.Linq;
-using System.Collections.Generic;
 using System.Collections;
-using System.Threading.Tasks;
+using System.Collections.Generic;
+using System;
 
 public class GameManager : MonoBehaviour
 {
-    [Tooltip("calls GameManager to use one part of it")]
+    /// <summary>
+    /// Used to call the GameManager to use one of its functions
+    /// </summary>
     public static GameManager call;
 
     // player references
     public List<PlayerMovement> playerRefList = new(){};
 
     // pickup references
-    [SerializeField] private PickupPuffer pufferItem;
-    [SerializeField] private PickupPistol pistolItem;
-    public List<PickupPuffer> spawnedPuffers = new() {};
-    public List<PickupPistol> spawnedPistols = new() {};
 
     // game control variables
     public bool GameStarted;
@@ -26,6 +24,7 @@ public class GameManager : MonoBehaviour
     private string CurrentSceneName;
     public string DesiredScene;
     public string GameScene = "MainScene";
+    [SerializeField] private int coinResult;
 
     private void Awake()
     {
@@ -59,7 +58,7 @@ public class GameManager : MonoBehaviour
         return GamepadCount;
     }
 
-    private async void FixedUpdate()
+    private void FixedUpdate()
     {
         StartCoroutine(GetCurrentScene());
         if(CurrentSceneName == DesiredScene)
@@ -74,29 +73,20 @@ public class GameManager : MonoBehaviour
         if (GameStarted == true)
         {
             // don't do anything except the coin and pickup instantiation in here
-            if (Time.timeSinceLevelLoad <= 5f)
+            if (Time.timeSinceLevelLoad <= 10f)
             {
-                Task<int> coin = Task.Run(async () => {
-                    int side;
-                    System.Random rand = new();
-                    side = rand.Next(-1, 2);
-                    Mathf.RoundToInt(side);
-                    await Task.Delay(3000);
-                    return side; }
-                );
-
-                await coin;
-                if (coin.Result == 1)
+                StartCoroutine(Coin());
+                if (coinResult == 1)
                 {
                     Debug.Log("coin hit heads");
+                    return;
                     //Instantiate(pufferItem);
-                    await Task.Delay(5000);
                 }
-                else if (coin.Result == 0)
+                else if (coinResult == 0)
                 {
                     Debug.Log("coin hit tails");
+                    return;
                     //Instantiate(pistolItem);
-                    await Task.Delay(5000);
                 }
             }
 
@@ -119,9 +109,30 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(30f);
     }
 
+    private IEnumerator Coin()
+    {
+        System.Random coin = new();
+        coinResult = coin.Next(-1, 2);
+        Mathf.RoundToInt(coinResult);
+        yield return new WaitForSeconds(45f);
+    }
+
     public void LoadMainGame()
     {
         SceneManager.LoadScene("MainScene");
+    }
+    public void LoadNextScene(string NextScene)
+    {
+        // try-catch block because i cant trust this shitbox of a game engine
+        try
+        {
+            SceneManager.LoadScene(NextScene);
+        }
+        catch (NullReferenceException)
+        {
+            // throw an entire temper tantrum when this code doesnt work
+            throw new NullReferenceException("NextScene does not point to valid Unity scene file");
+        }
     }
     public void LoadMainMenu()
     {
