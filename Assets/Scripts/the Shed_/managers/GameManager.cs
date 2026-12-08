@@ -123,14 +123,14 @@ public class GameManager : MonoBehaviour
     }
     public void LoadNextScene(string NextScene)
     {
-        // try-catch block because i cant trust this shitbox of a game engine
+        // try-catch block because i cant trust this fucking shitbox of a game engine
         try
         {
             SceneManager.LoadScene(NextScene);
         }
         catch (NullReferenceException)
         {
-            // throw an entire temper tantrum when this code doesnt work
+            // throw an entire temper tantrum over not having something when this code doesnt work
             throw new NullReferenceException("NextScene does not point to valid Unity scene file");
         }
     }
