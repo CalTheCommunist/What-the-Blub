@@ -6,7 +6,7 @@ public class HazardManager : MonoBehaviour
 {
     [SerializeField] private GameObject haz_StrongFlow;
     [SerializeField] private GameObject haz_Blowhole; //C:"ITS A GEISER! GEISER. G-E-I-S-E-R! you dirty minded folk."
-    //J: "a blowhole is also the anatomical feature of cetaceans that allow them to breathe air"
+    //J: "a blowhole is also the anatomical feature of cetaceans, allowing them to breathe air, making it comparable to nostrils on mammals"
     [SerializeField] private GameObject haz_Japanspecial; //J "you know what this means, don't lie :3"
     //C:"i've seen enough japanese media to know where this is going O-O"
     [SerializeField] private GameObject haz_TheWorm; //C:"the worm squirm baby!"
