@@ -23,7 +23,7 @@ public class GameManager : MonoBehaviour
     private Scene CurrentScene;
     private string CurrentSceneName;
     public string DesiredScene;
-    public string GameScene = "MainScene";
+    public string GameScene = "Map1";
     [SerializeField] private int coinResult;
 
     private void Awake()
