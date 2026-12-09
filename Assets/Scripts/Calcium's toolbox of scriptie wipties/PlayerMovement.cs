@@ -25,11 +25,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private LayerMask groundlayer;
     [SerializeField] private float CheckSphereRadius = 0.5f;
     [SerializeField]private float CheckHeight = 0.2f;
+    public Animator _animator;
     
 
     void Start()
     {
-       
+       _animator = GetComponentInChildren<Animator>();
         isRamming = false;
         _rb = GetComponent<Rigidbody>();
         _camera = Camera.main.transform;
@@ -38,6 +39,10 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (_animator != null)
+        {
+            _animator.SetFloat("MoveSpeed", currentSpeed);
+        }
         if(BeingKnockedBack == true)
         {
             isRamming = false;
