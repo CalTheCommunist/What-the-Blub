@@ -8,7 +8,8 @@ public class StrongCurrentHazard : MonoBehaviour
     private GameObject PlayerObject;
     private Rigidbody playerRB;
     [SerializeField] private float PushForce = 100f;
-    
+    public bool CanActivate = true;
+
     private void OnTriggerStay(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -21,14 +22,16 @@ public class StrongCurrentHazard : MonoBehaviour
         }
         foreach (var p in players)
         {
-
-            Push(p);
+            if (CanActivate)
+            {
+                Push(p);
+            }
         }
     }
     private void Push(GameObject Person)
     {
         playerRB = Person.GetComponent<Rigidbody>();
-        playerRB.AddForce(-PushForce, 0, 0);
+        playerRB.AddForce(-PushForce, 0, 0, ForceMode.Force);
     }
     private void OnTriggerExit(Collider other)
     {

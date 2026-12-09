@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class HazardManager : MonoBehaviour
 {
-    [SerializeField] private GameObject haz_StrongFlow;
+    [SerializeField] private StrongCurrentHazard haz_StrongFlow;
     [SerializeField] private GameObject haz_Blowhole; //C:"ITS A GEISER! GEISER. G-E-I-S-E-R! you dirty minded folk."
     //J: "a blowhole is also the anatomical feature of cetaceans, allowing them to breathe air, making it comparable to nostrils on mammals"
     [SerializeField] private GameObject haz_Japanspecial; //J: "you know what this means, don't lie :3"
@@ -18,14 +18,13 @@ public class HazardManager : MonoBehaviour
     {
         if(GameManager.call.GameStarted == true)
         {
-            // this somehow manages to fuck up the actual pushing part of the strong current hazard
-            InvokeRepeating(nameof(SetStrongFlow), 10, 10);
+            //InvokeRepeating(nameof(SetStrongFlow), 10, 10);
         }
     }
 
     private void SetStrongFlow()
     {
-        haz_StrongFlow.SetActive(!haz_StrongFlow.activeSelf);
-        Debug.Log(haz_StrongFlow.activeSelf);
+        // dumb hackfix but it works like half the time
+        haz_StrongFlow.CanActivate = !haz_StrongFlow.CanActivate;
     }
 }
