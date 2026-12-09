@@ -9,8 +9,14 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 14ea919fe0550344b88d917a80f8acf8
   - enabled: 1
-    path: Assets/Scenes/MainScene.unity
+    path: Assets/Scenes/MapSelect.unity
+    guid: ab987fa8fe21f07428c79897515c8192
+  - enabled: 1
+    path: Assets/Scenes/Map1.unity
     guid: b2b42cd04d4050546a2b421c63c0f646
+  - enabled: 1
+    path: Assets/Scenes/Map2.unity
+    guid: b725ef7251d7ae141b79ae01039095cf
   - enabled: 1
     path: Assets/Scenes/VictoryScene.unity
     guid: 8d81019cb3f8bc643a6cb57f5fba9daf
