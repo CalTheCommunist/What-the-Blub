@@ -119,7 +119,7 @@ public class GameManager : MonoBehaviour
 
     public void LoadMainGame()
     {
-        SceneManager.LoadScene("MainScene");
+        SceneManager.LoadScene("Map1");
     }
     public void LoadNextScene(string NextScene)
     {
@@ -140,7 +140,7 @@ public class GameManager : MonoBehaviour
     }
     public void QuitTheGame()
     {
-        Debug.Log("Don't come back. *door slams shut*");
+        Debug.Log("Don't Come Back. *door slams shut*"); //lord X refrence :O
         Application.Quit();
     }
 }
