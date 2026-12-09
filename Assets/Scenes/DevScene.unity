@@ -193,13 +193,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1640868378902559403, guid: adfdc852a6a9fc245b6238d69d162042, type: 3}
+      propertyPath: PushForce
+      value: 40
+      objectReference: {fileID: 0}
     - target: {fileID: 5806866266793149931, guid: adfdc852a6a9fc245b6238d69d162042, type: 3}
       propertyPath: m_Name
       value: StrongCurrentHazard
       objectReference: {fileID: 0}
     - target: {fileID: 5806866266793149931, guid: adfdc852a6a9fc245b6238d69d162042, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7535142615488738606, guid: adfdc852a6a9fc245b6238d69d162042, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1942,13 +1946,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   playerRefList: []
-  pufferItem: {fileID: 0}
-  pistolItem: {fileID: 0}
-  spawnedPuffers: []
-  spawnedPistols: []
   GameStarted: 1
   DesiredScene: DevScene
   GameScene: MainScene
+  coinResult: 0
 --- !u!4 &1976776795
 Transform:
   m_ObjectHideFlags: 0

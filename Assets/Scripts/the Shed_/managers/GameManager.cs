@@ -9,7 +9,7 @@ using System;
 public class GameManager : MonoBehaviour
 {
     /// <summary>
-    /// Used to call the GameManager to use one of its functions
+    /// Invoke the GameManager without actually having a reference to it
     /// </summary>
     public static GameManager call;
 
@@ -78,13 +78,11 @@ public class GameManager : MonoBehaviour
                 StartCoroutine(Coin());
                 if (coinResult == 1)
                 {
-                    Debug.Log("coin hit heads");
                     return;
                     //Instantiate(pufferItem);
                 }
                 else if (coinResult == 0)
                 {
-                    Debug.Log("coin hit tails");
                     return;
                     //Instantiate(pistolItem);
                 }
@@ -112,8 +110,9 @@ public class GameManager : MonoBehaviour
     private IEnumerator Coin()
     {
         System.Random coin = new();
-        coinResult = coin.Next(-1, 2);
+        coinResult = coin.Next(0, 2);
         Mathf.RoundToInt(coinResult);
+        Debug.Log(coinResult);
         yield return new WaitForSeconds(45f);
     }
 
