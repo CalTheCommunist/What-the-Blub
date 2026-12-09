@@ -25,9 +25,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private LayerMask groundlayer;
     [SerializeField] private float CheckSphereRadius = 0.5f;
     [SerializeField]private float CheckHeight = 0.2f;
+    
 
     void Start()
     {
+       
         isRamming = false;
         _rb = GetComponent<Rigidbody>();
         _camera = Camera.main.transform;
@@ -61,11 +63,13 @@ public class PlayerMovement : MonoBehaviour
         if (context.performed)
         {
             inputVector = context.ReadValue<Vector2>();
+            
         }
 
         if (context.canceled)
         {
             inputVector = Vector2.zero;
+          
         }
     }
 
@@ -76,6 +80,7 @@ public class PlayerMovement : MonoBehaviour
         {
             float targetRotation = Mathf.Atan2(inputDir.x, inputDir.y) * Mathf.Rad2Deg + _camera.eulerAngles.y;
             transform.eulerAngles = Vector3.up * Mathf.SmoothDampAngle(transform.eulerAngles.y, targetRotation, ref turnsmoothVelocity, turnSmoothTime);
+         
         }
 
         targetSpeed = moveSpeed * inputDir.magnitude;
