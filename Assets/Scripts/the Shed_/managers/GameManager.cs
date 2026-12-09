@@ -114,9 +114,9 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(45f);
     }
 
-    public void LoadMainGame()
+    public void LoadMapSelection()
     {
-        SceneManager.LoadScene("Map1");
+        SceneManager.LoadScene("MapSelect");
     }
     public void LoadNextScene(string NextScene)
     {
