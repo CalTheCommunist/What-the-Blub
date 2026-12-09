@@ -130,8 +130,8 @@ public class GameManager : MonoBehaviour
         }
         catch
         {
-            // throw an entire temper tantrum over not giving it the wrong thing when this code doesnt work
-            throw new NullReferenceException("did you seriously try to pass a string that doesnt point to a scene?");
+            // throw an entire temper tantrum over giving it the wrong thing when this code doesnt work
+            throw new NullReferenceException("String passed to function does not point to valid Unity scene file");
         }
     }
     public void LoadMainMenu()
