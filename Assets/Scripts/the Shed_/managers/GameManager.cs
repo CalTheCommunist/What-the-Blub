@@ -128,10 +128,10 @@ public class GameManager : MonoBehaviour
         {
             SceneManager.LoadScene(NextScene);
         }
-        catch (NullReferenceException)
+        catch
         {
-            // throw an entire temper tantrum over not having something when this code doesnt work
-            throw new NullReferenceException("NextScene does not point to valid Unity scene file");
+            // throw an entire temper tantrum over giving it the wrong thing when this code doesnt work
+            throw new NullReferenceException("String passed to function does not point to valid Unity scene file");
         }
     }
     public void LoadMainMenu()
