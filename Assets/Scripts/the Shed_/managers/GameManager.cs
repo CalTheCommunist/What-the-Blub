@@ -16,8 +16,6 @@ public class GameManager : MonoBehaviour
     // player references
     public List<PlayerMovement> playerRefList = new(){};
 
-    // pickup references
-
     // game control variables
     public bool GameStarted;
     private Scene CurrentScene;
