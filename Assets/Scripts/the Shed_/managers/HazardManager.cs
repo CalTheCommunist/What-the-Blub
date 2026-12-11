@@ -18,7 +18,7 @@ public class HazardManager : MonoBehaviour
     {
         if(GameManager.call.GameStarted == true)
         {
-            //InvokeRepeating(nameof(SetStrongFlow), 10, 10);
+            InvokeRepeating(nameof(SetStrongFlow), 10, 10);
         }
     }
 

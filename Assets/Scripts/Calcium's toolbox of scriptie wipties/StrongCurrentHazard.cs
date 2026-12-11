@@ -12,19 +12,19 @@ public class StrongCurrentHazard : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (CanActivate == true)
         {
-            PlayerObject = other.gameObject;
-            if (!players.Contains(PlayerObject))
+            if (other.CompareTag("Player"))
             {
-                players.Add(PlayerObject);
+                PlayerObject = other.gameObject;
+                if (!players.Contains(PlayerObject))
+                {
+                    players.Add(PlayerObject);
+                }
             }
-        }
-        foreach (var p in players)
-        {
-            if (CanActivate)
-            {
-                Push(p);
+            foreach (var p in players)
+            { 
+                    Push(p);
             }
         }
     }

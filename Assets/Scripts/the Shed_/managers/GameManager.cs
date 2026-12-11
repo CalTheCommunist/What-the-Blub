@@ -107,11 +107,11 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator Coin()
     {
+        yield return new WaitForSeconds(10f);
         System.Random coin = new();
         coinResult = coin.Next(0, 2);
         Mathf.RoundToInt(coinResult);
-        Debug.Log(coinResult);
-        yield return new WaitForSeconds(45f);
+        yield return new WaitForSeconds(10f);
     }
 
     public void LoadMapSelection()
