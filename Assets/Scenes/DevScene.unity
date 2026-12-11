@@ -1269,8 +1269,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 450a825708372e846881edc5956e8fe0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HazardManager
-  haz_StrongFlow: {fileID: 55732475}
-  haz_Blowhole: {fileID: 0}
+  haz_StrongCurrent: {fileID: 55732475}
+  haz_Geyser: {fileID: 0}
   haz_Japanspecial: {fileID: 0}
   haz_TheWorm: {fileID: 0}
   list_Worms: []
