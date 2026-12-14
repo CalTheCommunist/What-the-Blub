@@ -1,4 +1,6 @@
 using UnityEngine;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 
 public class HazardManager : MonoBehaviour
@@ -13,15 +15,27 @@ public class HazardManager : MonoBehaviour
     public List<GameObject> list_Worms = new() { };
     public List<GameObject> list_Geysers = new() { };
 
+    // the time limit for a game, 3 minutes in seconds
+    private readonly float TimeLimit = 180;
+
     private void Start()
     {
-        InvokeRepeating(nameof(SetStrongFlow), 8, 8);
+        // custom exception for making unity rage on command
+        Exception die = new InvalidOperationException();
+
+        if(GameManager.call.GameStarted == true)
+        {
+            StartCoroutine(CheckTimeElapsed());
+        }
+        else
+        {
+            Debug.LogException(die, this);
+        }
     }
 
-    private void SetStrongFlow()
+    private IEnumerator CheckTimeElapsed()
     {
-        // dumb hackfix but it works like half the time
+        yield return new WaitForSeconds(TimeLimit);
         haz_StrongCurrent.CanActivate = !haz_StrongCurrent.CanActivate;
-
     }
 }
