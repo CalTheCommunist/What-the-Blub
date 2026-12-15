@@ -70,10 +70,10 @@ public class GameManager : MonoBehaviour
 
         if (GameStarted == true)
         {
-            // don't do anything except the coin and pickup instantiation in here
             if (Time.timeSinceLevelLoad <= 10f)
             {
                 StartCoroutine(Coin());
+                return;
             }
 
             if (playerRefList.Count == 4)
@@ -95,22 +95,33 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(30f);
     }
 
+    // expected behavior: runs only every 10 seconds
+    // actual behavior: runs every frame and compiler complains about value assignments
     private IEnumerator Coin()
     {
-        yield return new WaitForSeconds(10f);
+        bool canFlip = false;
         System.Random coin = new();
         coinResult = coin.Next(0, 1);
         Mathf.RoundToInt(coinResult);
-        
-        if(coinResult == 0)
-        {
-            Debug.Log("coin hit tails");
-        }
-        else if(coinResult == 1)
-        {
-            Debug.Log("coin hit heads");
-        }
+
         yield return new WaitForSeconds(10f);
+        canFlip = true;
+        if(canFlip == true)
+        {
+            if(coinResult == 0)
+            {
+                Debug.Log("coin hit tails");
+            }
+            else if(coinResult == 1)
+            {
+                Debug.Log("coin hit heads");
+            }
+            yield return new WaitForSeconds(3f);
+        }
+        else
+        {
+            yield return new WaitForSeconds(3f);
+        }
     }
 
     public void LoadMapSelection()
@@ -119,7 +130,7 @@ public class GameManager : MonoBehaviour
     }
     public void LoadNextScene(string NextScene)
     {
-        // try-catch block because i cant trust this fucking shitbox of a game engine
+        // try-catch block because i cant trust this shitbox of a game engine and the people i work with
         try
         {
             SceneManager.LoadScene(NextScene);
