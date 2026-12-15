@@ -24,7 +24,7 @@ public class StrongCurrentHazard : MonoBehaviour
             }
             foreach (var p in players)
             {
-                    Push(p);
+                Push(p);
             }
         }
     }

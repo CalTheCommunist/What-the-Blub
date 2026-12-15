@@ -11,7 +11,7 @@ public class GameManager : MonoBehaviour
     /// <summary>
     /// Invoke the GameManager without actually having a reference to it
     /// </summary>
-    public static GameManager call;
+    public static GameManager callgame;
 
     // player references
     public List<PlayerMovement> playerRefList = new(){};
@@ -26,15 +26,15 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        if (call == null)
+        if (callgame == null)
         {
             // set instance to self if self is only instance
-            call = this;
+            callgame = this;
         }
-        else if (call != null)
+        else if (callgame != null)
         {
             // if more than one instance then destroy other instances
-            call = this;
+            callgame = this;
         }
     }
 
@@ -74,16 +74,6 @@ public class GameManager : MonoBehaviour
             if (Time.timeSinceLevelLoad <= 10f)
             {
                 StartCoroutine(Coin());
-                if (coinResult == 1)
-                {
-                    return;
-                    //Instantiate(pufferItem);
-                }
-                else if (coinResult == 0)
-                {
-                    return;
-                    //Instantiate(pistolItem);
-                }
             }
 
             if (playerRefList.Count == 4)
@@ -109,8 +99,17 @@ public class GameManager : MonoBehaviour
     {
         yield return new WaitForSeconds(10f);
         System.Random coin = new();
-        coinResult = coin.Next(0, 2);
+        coinResult = coin.Next(0, 1);
         Mathf.RoundToInt(coinResult);
+        
+        if(coinResult == 0)
+        {
+            Debug.Log("coin hit tails");
+        }
+        else if(coinResult == 1)
+        {
+            Debug.Log("coin hit heads");
+        }
         yield return new WaitForSeconds(10f);
     }
 
@@ -128,7 +127,7 @@ public class GameManager : MonoBehaviour
         catch
         {
             // throw an entire temper tantrum over giving it the wrong thing when this code doesnt work
-            throw new NullReferenceException("String passed to function does not point to valid Unity scene file");
+            throw new NullReferenceException("String passed to function does not point to Unity scene file");
         }
     }
     public void LoadMainMenu()

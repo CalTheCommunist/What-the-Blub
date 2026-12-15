@@ -34,7 +34,7 @@ public class PlayerMovement : MonoBehaviour
         isRamming = false;
         _rb = GetComponent<Rigidbody>();
         _camera = Camera.main.transform;
-        GameManager.call.playerRefList.Add(this);
+        GameManager.callgame.playerRefList.Add(this);
     }
 
     void FixedUpdate()

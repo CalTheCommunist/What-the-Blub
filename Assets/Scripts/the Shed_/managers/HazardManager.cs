@@ -5,25 +5,40 @@ using System.Collections.Generic;
 
 public class HazardManager : MonoBehaviour
 {
+    // using the same singleton pattern for the hazardmanager
+    public static HazardManager callhaz;
+
     [SerializeField] private StrongCurrentHazard haz_StrongCurrent;
-    [SerializeField] private GameObject haz_Geyser;
+    [SerializeField] private GeiserHazardard haz_Geyser;
     [SerializeField] private GameObject haz_Japanspecial; //J: "you know what this means, don't lie :3"
     //C:"i've seen enough japanese media to know where this is going O-O"
     [SerializeField] private GameObject haz_TheWorm; //C:"the worm squirm baby!"
 
     //NOTE: manually fill each list, otherwise NullReferenceException
     public List<GameObject> list_Worms = new() { };
-    public List<GameObject> list_Geysers = new() { };
+    public List<GeiserHazardard> list_Geysers = new() { };
 
     // the time limit for a game, 3 minutes in seconds
     private readonly float TimeLimit = 180;
+
+    private void Awake()
+    {
+        if (callhaz != null)
+        {
+            callhaz = this;
+        }
+        else
+        {
+            callhaz = this;
+        }
+    }
 
     private void Start()
     {
         // custom exception for making unity rage on command
         Exception die = new InvalidOperationException();
 
-        if(GameManager.call.GameStarted == true)
+        if(GameManager.callgame.GameStarted == true)
         {
             StartCoroutine(CheckTimeElapsed());
         }
