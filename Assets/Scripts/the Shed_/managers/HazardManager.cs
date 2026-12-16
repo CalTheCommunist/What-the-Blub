@@ -14,7 +14,7 @@ public class HazardManager : MonoBehaviour
     //C:"i've seen enough japanese media to know where this is going O-O"
     [SerializeField] private GameObject haz_TheWorm; //C:"the worm squirm baby!"
 
-    //NOTE: manually fill each list, otherwise NullReferenceException
+    // NOTE: make each hazard add itself, i am not making code to add them all
     public List<GameObject> list_Worms = new() { };
     public List<GeiserHazardard> list_Geysers = new() { };
 

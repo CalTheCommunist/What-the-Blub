@@ -16,6 +16,9 @@ public class GameManager : MonoBehaviour
     // player references
     public List<PlayerMovement> playerRefList = new(){};
 
+    // pickup references
+    private bool PickupSpawnedRecently;
+
     // game control variables
     public bool GameStarted;
     private Scene CurrentScene;
@@ -99,22 +102,22 @@ public class GameManager : MonoBehaviour
     // actual behavior: runs every frame and compiler complains about value assignments
     private IEnumerator Coin()
     {
-        bool canFlip = false;
         System.Random coin = new();
         coinResult = coin.Next(0, 1);
         Mathf.RoundToInt(coinResult);
 
-        yield return new WaitForSeconds(10f);
-        canFlip = true;
-        if(canFlip == true)
+        yield return new WaitForSeconds(10);
+        if(PickupSpawnedRecently == false)
         {
             if(coinResult == 0)
             {
                 Debug.Log("coin hit tails");
+                PickupSpawnedRecently = true;
             }
             else if(coinResult == 1)
             {
                 Debug.Log("coin hit heads");
+                PickupSpawnedRecently = true;
             }
             yield return new WaitForSeconds(3f);
         }
@@ -130,7 +133,7 @@ public class GameManager : MonoBehaviour
     }
     public void LoadNextScene(string NextScene)
     {
-        // try-catch block because i cant trust this shitbox of a game engine and the people i work with
+        // try-catch block because i cant trust this shitbox of a game engine and people in general
         try
         {
             SceneManager.LoadScene(NextScene);
