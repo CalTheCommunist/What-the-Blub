@@ -3510,6 +3510,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 435af6794bf182c40ba72598e66f72ef, type: 2}
+    - target: {fileID: 4300589798364275177, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
+      propertyPath: Maincamera
+      value: 
+      objectReference: {fileID: 1817890557}
     - target: {fileID: 4593500709118591814, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -3804,8 +3808,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   playerRefList: []
   GameStarted: 0
-  DesiredScene: 
-  GameScene: MainScene
   coinResult: 0
 --- !u!4 &1244354435
 Transform:
@@ -4044,6 +4046,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4300589798364275177, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
+      propertyPath: Maincamera
+      value: 
+      objectReference: {fileID: 1817890557}
     - target: {fileID: 5430476006476312717, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: RamEffect
       value: 
@@ -4835,10 +4841,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 884335210}
     m_Modifications:
-    - target: {fileID: 167692496630779533, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
-      propertyPath: stopAction
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 828085274940915350, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.015
@@ -4879,61 +4881,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2947520253932335948, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2.95
-      objectReference: {fileID: 0}
-    - target: {fileID: 2947520253932335948, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2.95
-      objectReference: {fileID: 0}
-    - target: {fileID: 2947520253932335948, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 2.95
-      objectReference: {fileID: 0}
-    - target: {fileID: 3414399844184733319, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
-      propertyPath: stopAction
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3490944818083155715, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
-      propertyPath: stopAction
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6177271356233188085, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
-      propertyPath: stopAction
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6898422349917680328, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
       propertyPath: m_Name
       value: RamVFXBig (3)
-      objectReference: {fileID: 0}
-    - target: {fileID: 6898422349917680328, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7683736665629997424, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2.95
-      objectReference: {fileID: 0}
-    - target: {fileID: 7683736665629997424, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2.95
-      objectReference: {fileID: 0}
-    - target: {fileID: 7683736665629997424, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 2.95
-      objectReference: {fileID: 0}
-    - target: {fileID: 7994962580069827652, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2.95
-      objectReference: {fileID: 0}
-    - target: {fileID: 7994962580069827652, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2.95
-      objectReference: {fileID: 0}
-    - target: {fileID: 7994962580069827652, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 2.95
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5929,6 +5879,10 @@ PrefabInstance:
       propertyPath: deceleration
       value: 80
       objectReference: {fileID: 0}
+    - target: {fileID: 4300589798364275177, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
+      propertyPath: Maincamera
+      value: 
+      objectReference: {fileID: 1817890557}
     - target: {fileID: 5430476006476312717, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: RamEffect
       value: 
@@ -6077,6 +6031,10 @@ PrefabInstance:
       propertyPath: deceleration
       value: 80
       objectReference: {fileID: 0}
+    - target: {fileID: 4300589798364275177, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
+      propertyPath: Maincamera
+      value: 
+      objectReference: {fileID: 1817890557}
     - target: {fileID: 5430476006476312717, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: RamEffect
       value: 

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ramMechanic : MonoBehaviour
 {
@@ -7,6 +8,8 @@ public class ramMechanic : MonoBehaviour
     private PlayerMovement _OtherPLayerMovement;
     Vector3 pushDir;
     [SerializeField]private bool canRam;
+    [SerializeField] private Image CDIndicatorFill;
+    [SerializeField] private Image CDIndicator;
 
 
     private float CDbase = 4f;
@@ -16,6 +19,7 @@ public class ramMechanic : MonoBehaviour
 
     void Start()
     {
+        CDIndicator.enabled = false;
         Cooldown = CDbase;
         canRam = false;
         _playerMovement = GetComponent<PlayerMovement>();
@@ -42,9 +46,12 @@ public class ramMechanic : MonoBehaviour
         {
             _playerMovement.isRamming = false;
             Cooldown = Cooldown - Time.deltaTime;
+            CDIndicator.enabled = true;
+            UpdateCDIndicator();
             if(Cooldown <= 0)
             {
-            
+             Ramparticles.Stop();
+                CDIndicator.enabled = false;
                 canRam =true;
                 Cooldown = CDbase;
             }
@@ -74,6 +81,9 @@ public class ramMechanic : MonoBehaviour
             }
         }
     }
-
+    void UpdateCDIndicator()
+    {
+        CDIndicatorFill.fillAmount = Cooldown / CDbase;
+    }
 
 }
