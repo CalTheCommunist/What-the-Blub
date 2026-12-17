@@ -81,7 +81,6 @@ public class GameManager : MonoBehaviour
             if (Time.timeSinceLevelLoad <= 10f)
             {
                 StartCoroutine(Coin());
-                return;
             }
 
             if (playerRefList.Count == 4)
@@ -109,8 +108,13 @@ public class GameManager : MonoBehaviour
         coinResult = coin.Next(0, 1);
         Mathf.RoundToInt(coinResult);
 
-        yield return new WaitForSeconds(10);
-        PickupSpawnedRecently = false;
+        float PickupRateLimiter = 10f;
+        PickupRateLimiter -= Time.deltaTime;
+        if (PickupRateLimiter <= 0.0f)
+        {
+            PickupSpawnedRecently = false;
+        }
+
         if(PickupSpawnedRecently == false)
         {
             if(coinResult == 0)
