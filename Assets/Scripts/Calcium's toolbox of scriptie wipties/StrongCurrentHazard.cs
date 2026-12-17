@@ -7,22 +7,25 @@ public class StrongCurrentHazard : MonoBehaviour
     [SerializeField] private List<GameObject> players = new(){};
     private GameObject PlayerObject;
     private Rigidbody playerRB;
-    [SerializeField] private float PushForce = 100f;
-    
+    [SerializeField] private float PushForce;
+    public bool CanActivate = true;
+
     private void OnTriggerStay(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (CanActivate == true)
         {
-            PlayerObject = other.gameObject;
-            if (!players.Contains(PlayerObject))
+            if (other.CompareTag("Player"))
             {
-                players.Add(PlayerObject);
+                PlayerObject = other.gameObject;
+                if (!players.Contains(PlayerObject))
+                {
+                    players.Add(PlayerObject);
+                }
             }
-        }
-        foreach (var p in players)
-        {
-
-            Push(p);
+            foreach (var p in players)
+            {
+                Push(p);
+            }
         }
     }
     private void Push(GameObject Person)

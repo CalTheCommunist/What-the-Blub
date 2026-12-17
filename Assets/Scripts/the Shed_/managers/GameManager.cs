@@ -11,10 +11,13 @@ public class GameManager : MonoBehaviour
     /// <summary>
     /// Invoke the GameManager without actually having a reference to it
     /// </summary>
-    public static GameManager call;
+    public static GameManager callgame;
 
     // player references
     public List<PlayerMovement> playerRefList = new(){};
+
+    // pickup references
+    private bool PickupSpawnedRecently;
 
     // game control variables
     public bool GameStarted;
@@ -26,15 +29,15 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        if (call == null)
+        if (callgame == null)
         {
             // set instance to self if self is only instance
-            call = this;
+            callgame = this;
         }
-        else if (call != null)
+        else if (callgame != null)
         {
             // if more than one instance then destroy other instances
-            call = this;
+            callgame = this;
         }
     }
 
@@ -70,20 +73,10 @@ public class GameManager : MonoBehaviour
 
         if (GameStarted == true)
         {
-            // don't do anything except the coin and pickup instantiation in here
             if (Time.timeSinceLevelLoad <= 10f)
             {
                 StartCoroutine(Coin());
-                if (coinResult == 1)
-                {
-                    return;
-                    //Instantiate(pufferItem);
-                }
-                else if (coinResult == 0)
-                {
-                    return;
-                    //Instantiate(pistolItem);
-                }
+                return;
             }
 
             if (playerRefList.Count == 4)
@@ -105,13 +98,33 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(30f);
     }
 
+    // expected behavior: runs only every 10 seconds
+    // actual behavior: runs every frame and compiler complains about value assignments
     private IEnumerator Coin()
     {
         System.Random coin = new();
-        coinResult = coin.Next(0, 2);
+        coinResult = coin.Next(0, 1);
         Mathf.RoundToInt(coinResult);
-        Debug.Log(coinResult);
-        yield return new WaitForSeconds(45f);
+
+        yield return new WaitForSeconds(10);
+        if(PickupSpawnedRecently == false)
+        {
+            if(coinResult == 0)
+            {
+                Debug.Log("coin hit tails");
+                PickupSpawnedRecently = true;
+            }
+            else if(coinResult == 1)
+            {
+                Debug.Log("coin hit heads");
+                PickupSpawnedRecently = true;
+            }
+            yield return new WaitForSeconds(3f);
+        }
+        else
+        {
+            yield return new WaitForSeconds(3f);
+        }
     }
 
     public void LoadMapSelection()
@@ -120,7 +133,7 @@ public class GameManager : MonoBehaviour
     }
     public void LoadNextScene(string NextScene)
     {
-        // try-catch block because i cant trust this fucking shitbox of a game engine
+        // try-catch block because i cant trust this shitbox of a game engine and people in general
         try
         {
             SceneManager.LoadScene(NextScene);
@@ -128,7 +141,7 @@ public class GameManager : MonoBehaviour
         catch
         {
             // throw an entire temper tantrum over giving it the wrong thing when this code doesnt work
-            throw new NullReferenceException("String passed to function does not point to valid Unity scene file");
+            throw new NullReferenceException("String passed to function does not point to Unity scene file");
         }
     }
     public void LoadMainMenu()

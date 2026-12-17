@@ -7,6 +7,11 @@ public class GeiserHazardard : MonoBehaviour
     private GameObject PlayerObject;
     private Rigidbody playerRB;
 
+    private void Start()
+    {
+        HazardManager.callhaz.list_Geysers.Add(this);
+    }
+
     private void FixedUpdate()
     {
         foreach (var p in players)
