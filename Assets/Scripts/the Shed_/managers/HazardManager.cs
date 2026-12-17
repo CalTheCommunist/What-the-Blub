@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
 
@@ -17,6 +18,8 @@ public class HazardManager : MonoBehaviour
     // NOTE: make each hazard add itself, i am not making code to add them all
     public List<GameObject> list_Worms = new() { };
     public List<GeiserHazardard> list_Geysers = new() { };
+    private bool wormlistIsEmpty;
+    private bool geyserlistIsEmpty;
 
     // the time limit for a game, 3 minutes in seconds
     private readonly float TimeLimit = 180;
@@ -38,9 +41,12 @@ public class HazardManager : MonoBehaviour
         // custom exception for making unity rage on command
         Exception die = new InvalidOperationException();
 
-        if(GameManager.callgame.GameStarted == true)
+        if (GameManager.callgame.GameStarted == true)
         {
-            StartCoroutine(CheckTimeElapsed());
+            if (haz_StrongCurrent != null)
+            {
+                StartCoroutine(CheckTimeElapsed());
+            }
         }
         else
         {
@@ -48,9 +54,45 @@ public class HazardManager : MonoBehaviour
         }
     }
 
+    private void FixedUpdate()
+    {
+        if (wormlistIsEmpty == true)
+        {
+            Debug.Log("worm list empty");
+        }
+
+        if (geyserlistIsEmpty == true)
+        {
+            Debug.Log("geyser list empty");
+        }
+    }
+
     private IEnumerator CheckTimeElapsed()
     {
         yield return new WaitForSeconds(TimeLimit);
         haz_StrongCurrent.CanActivate = !haz_StrongCurrent.CanActivate;
+    }
+
+    // Detecting multiple leviathan-class lifeforms in the region. Are you certain whatever you're doing is worth it?
+    // this exists purely to keep Start() readable
+    public void InitListStates()
+    {
+        if (list_Worms.Count() == null)
+        {
+            wormlistIsEmpty = true;
+        }
+        else
+        {
+            wormlistIsEmpty = false;
+        }
+
+        if (list_Geysers.Count() == 0)
+        {
+            geyserlistIsEmpty = true;
+        }
+        else
+        {
+            geyserlistIsEmpty = false;
+        }
     }
 }

@@ -23,8 +23,8 @@ public class GameManager : MonoBehaviour
     public bool GameStarted;
     private Scene CurrentScene;
     private string CurrentSceneName;
-    public string DesiredScene;
-    public string GameScene = "Map1";
+    // manually add each new game map to this array, otherwise GameManager will start bitching and moaning
+    private readonly string[] GameSceneArr = {"Map1", "Map2", };
     [SerializeField] private int coinResult;
 
     private void Awake()
@@ -62,13 +62,18 @@ public class GameManager : MonoBehaviour
     private void FixedUpdate()
     {
         StartCoroutine(GetCurrentScene());
-        if(CurrentSceneName == DesiredScene)
+        foreach (string l in GameSceneArr)
         {
-            GameStarted = true;
-        }
-        else
-        {
-            GameStarted = false;
+            if (l == CurrentSceneName || CurrentSceneName == "DevScene")
+            {
+                GameStarted = true;
+                break;
+            }
+            else
+            {
+                GameStarted = false;
+                break;
+            }
         }
 
         if (GameStarted == true)
@@ -98,8 +103,6 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(30f);
     }
 
-    // expected behavior: runs only every 10 seconds
-    // actual behavior: runs every frame and compiler complains about value assignments
     private IEnumerator Coin()
     {
         System.Random coin = new();
@@ -107,6 +110,7 @@ public class GameManager : MonoBehaviour
         Mathf.RoundToInt(coinResult);
 
         yield return new WaitForSeconds(10);
+        PickupSpawnedRecently = false;
         if(PickupSpawnedRecently == false)
         {
             if(coinResult == 0)
@@ -119,11 +123,11 @@ public class GameManager : MonoBehaviour
                 Debug.Log("coin hit heads");
                 PickupSpawnedRecently = true;
             }
-            yield return new WaitForSeconds(3f);
+            yield return new WaitForSeconds(5f);
         }
         else
         {
-            yield return new WaitForSeconds(3f);
+            yield return new WaitForSeconds(5f);
         }
     }
 
@@ -137,6 +141,7 @@ public class GameManager : MonoBehaviour
         try
         {
             SceneManager.LoadScene(NextScene);
+            HazardManager.callhaz.InitListStates();
         }
         catch
         {
