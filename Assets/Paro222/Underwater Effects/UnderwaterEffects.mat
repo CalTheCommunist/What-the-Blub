@@ -37,7 +37,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _FogDensity: 0.0002
+    - _FogDensity: -0
     - _alpha: 0.15
     - _refraction: 0.38
     m_Colors:
