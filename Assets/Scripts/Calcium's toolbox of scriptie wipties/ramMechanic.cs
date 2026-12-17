@@ -50,6 +50,7 @@ public class ramMechanic : MonoBehaviour
             UpdateCDIndicator();
             if(Cooldown <= 0)
             {
+             Ramparticles.Stop();
                 CDIndicator.enabled = false;
                 canRam =true;
                 Cooldown = CDbase;
