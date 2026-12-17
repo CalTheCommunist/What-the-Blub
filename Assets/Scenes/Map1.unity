@@ -3510,6 +3510,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 435af6794bf182c40ba72598e66f72ef, type: 2}
+    - target: {fileID: 4300589798364275177, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
+      propertyPath: Maincamera
+      value: 
+      objectReference: {fileID: 1817890557}
     - target: {fileID: 4593500709118591814, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -3804,8 +3808,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   playerRefList: []
   GameStarted: 0
-  DesiredScene: 
-  GameScene: MainScene
   coinResult: 0
 --- !u!4 &1244354435
 Transform:
@@ -4044,6 +4046,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4300589798364275177, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
+      propertyPath: Maincamera
+      value: 
+      objectReference: {fileID: 1817890557}
     - target: {fileID: 5430476006476312717, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: RamEffect
       value: 
@@ -5873,6 +5879,10 @@ PrefabInstance:
       propertyPath: deceleration
       value: 80
       objectReference: {fileID: 0}
+    - target: {fileID: 4300589798364275177, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
+      propertyPath: Maincamera
+      value: 
+      objectReference: {fileID: 1817890557}
     - target: {fileID: 5430476006476312717, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: RamEffect
       value: 
@@ -6021,6 +6031,10 @@ PrefabInstance:
       propertyPath: deceleration
       value: 80
       objectReference: {fileID: 0}
+    - target: {fileID: 4300589798364275177, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
+      propertyPath: Maincamera
+      value: 
+      objectReference: {fileID: 1817890557}
     - target: {fileID: 5430476006476312717, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
       propertyPath: RamEffect
       value: 

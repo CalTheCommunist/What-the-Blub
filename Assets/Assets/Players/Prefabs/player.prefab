@@ -382,6 +382,7 @@ MonoBehaviour:
   _ramcollider: {fileID: 7962646359934196891}
   canRam: 0
   CDIndicatorFill: {fileID: 4995665448322091574}
+  CDIndicator: {fileID: 8321747512120069655}
   RamEffect: {fileID: 0}
 --- !u!114 &6258537098177055793
 MonoBehaviour:
@@ -528,19 +529,51 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4830648327332303323, guid: c172ac34124d25b4c98cab01002287cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4300589798364275177}
   m_SourcePrefab: {fileID: 100100000, guid: c172ac34124d25b4c98cab01002287cc, type: 3}
 --- !u!224 &82995670638548026 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 181231312535395026, guid: c172ac34124d25b4c98cab01002287cc, type: 3}
   m_PrefabInstance: {fileID: 262617202578411240}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4660356979186589491 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4830648327332303323, guid: c172ac34124d25b4c98cab01002287cc, type: 3}
+  m_PrefabInstance: {fileID: 262617202578411240}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4300589798364275177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4660356979186589491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3637818fd383464c9da136b6a8d1b5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LookAtCamera
+  Maincamera: {fileID: 0}
 --- !u!114 &4995665448322091574 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5111915110586746078, guid: c172ac34124d25b4c98cab01002287cc, type: 3}
   m_PrefabInstance: {fileID: 262617202578411240}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8321747512120069655 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8131752367965044991, guid: c172ac34124d25b4c98cab01002287cc, type: 3}
+  m_PrefabInstance: {fileID: 262617202578411240}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4660356979186589491}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
