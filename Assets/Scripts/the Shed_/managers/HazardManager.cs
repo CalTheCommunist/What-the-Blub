@@ -77,24 +77,6 @@ public class HazardManager : MonoBehaviour
     // this exists purely to keep Start() readable
     public void InitListStates()
     {
-        if (!list_Worms.Any() == true)
-        {
-            Debug.Log("worm list empty");
-            wormlistIsEmpty = true;
-        }
-        else
-        {
-            wormlistIsEmpty = false;
-        }
-
-        if (!list_Geysers.Any() == true)
-        {
-            Debug.Log("geyser list is empty");
-            geyserlistIsEmpty = true;
-        }
-        else
-        {
-            geyserlistIsEmpty = false;
-        }
+        Debug.Log(list_Geysers.Count);
     }
 }
