@@ -145,7 +145,6 @@ public class GameManager : MonoBehaviour
         try
         {
             SceneManager.LoadScene(NextScene);
-            HazardManager.callhaz.InitListStates();
         }
         catch
         {

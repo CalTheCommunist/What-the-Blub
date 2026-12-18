@@ -1,6 +1,5 @@
 using UnityEngine;
 using System;
-using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
 
@@ -43,6 +42,7 @@ public class HazardManager : MonoBehaviour
 
         if (GameManager.callgame.GameStarted == true)
         {
+            InitListStates();
             if (haz_StrongCurrent != null)
             {
                 StartCoroutine(CheckTimeElapsed());
@@ -56,14 +56,23 @@ public class HazardManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (wormlistIsEmpty == true)
+        if (wormlistIsEmpty == false)
         {
-            Debug.Log("worm list empty");
+            return;
+        }
+        else if (wormlistIsEmpty == true)
+        {
+            return;
         }
 
-        if (geyserlistIsEmpty == true)
+        if (geyserlistIsEmpty == false)
         {
-            Debug.Log("geyser list empty");
+            System.Random rnd = new();
+            return;
+        }
+        else if (geyserlistIsEmpty == true)
+        {
+            return;
         }
     }
 
@@ -73,10 +82,33 @@ public class HazardManager : MonoBehaviour
         haz_StrongCurrent.CanActivate = !haz_StrongCurrent.CanActivate;
     }
 
-    // Detecting multiple leviathan-class lifeforms in the region. Are you certain whatever you're doing is worth it?
     // this exists purely to keep Start() readable
     public void InitListStates()
     {
-        Debug.Log(list_Geysers.Count);
+        if (!list_Geysers.Contains(haz_Geyser))
+        {
+            geyserlistIsEmpty = true;
+        }
+        else if (list_Geysers.Contains(haz_Geyser))
+        {
+            geyserlistIsEmpty = false;
+        }
+        else if (haz_Geyser == null)
+        {
+            geyserlistIsEmpty = true;
+        }
+
+        if (!list_Worms.Contains(haz_TheWorm))
+        {
+            wormlistIsEmpty = true;
+        }
+        else if (list_Worms.Contains(haz_TheWorm))
+        {
+            wormlistIsEmpty = false;
+        }
+        else if (haz_TheWorm == null)
+        {
+            wormlistIsEmpty = true;
+        }
     }
 }

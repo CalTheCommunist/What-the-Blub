@@ -242,17 +242,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: adfdc852a6a9fc245b6238d69d162042, type: 3}
---- !u!114 &55732475 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1640868378902559403, guid: adfdc852a6a9fc245b6238d69d162042, type: 3}
-  m_PrefabInstance: {fileID: 55732473}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22fae335864a52848a3804fad6e28abd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StrongCurrentHazard
 --- !u!1001 &99521258
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -792,17 +781,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8849465666247591079, guid: 1d2086161d4e69d4eb7a1d72e0065ed9, type: 3}
   m_PrefabInstance: {fileID: 524238770}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &572418915 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4785157430751147190, guid: cbe0eda92433ded4095b45e2980c10f9, type: 3}
-  m_PrefabInstance: {fileID: 366298694}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4cc986353f0b96243a5f5362c62b38ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GeiserHazardard
 --- !u!1001 &594161598
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1312,56 +1290,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 47f7731ae3d961e43a83fc23f68914d3, type: 3}
---- !u!1 &1120624626
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1120624628}
-  - component: {fileID: 1120624627}
-  m_Layer: 0
-  m_Name: HazardManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1120624627
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1120624626}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 450a825708372e846881edc5956e8fe0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HazardManager
-  haz_StrongCurrent: {fileID: 55732475}
-  haz_Geyser: {fileID: 572418915}
-  haz_Japanspecial: {fileID: 0}
-  haz_TheWorm: {fileID: 0}
-  list_Worms: []
-  list_Geysers: []
---- !u!4 &1120624628
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1120624626}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 85, y: 0, z: 27}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1210228074
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1497,6 +1425,56 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6898422349917680328, guid: 78f85cfaef4352e4382e1a7bbd264c31, type: 3}
   m_PrefabInstance: {fileID: 1210228074}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1502457633
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1502457635}
+  - component: {fileID: 1502457634}
+  m_Layer: 0
+  m_Name: HazardManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1502457634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1502457633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 450a825708372e846881edc5956e8fe0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HazardManager
+  haz_StrongCurrent: {fileID: 1640868378902559403, guid: adfdc852a6a9fc245b6238d69d162042, type: 3}
+  haz_Geyser: {fileID: 4785157430751147190, guid: cbe0eda92433ded4095b45e2980c10f9, type: 3}
+  haz_Japanspecial: {fileID: 0}
+  haz_TheWorm: {fileID: 0}
+  list_Worms: []
+  list_Geysers: []
+--- !u!4 &1502457635
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1502457633}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 118.87157, y: 2.15978, z: 3.38217}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1633679551
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2176,7 +2154,7 @@ SceneRoots:
   - {fileID: 1919419903}
   - {fileID: 153321329}
   - {fileID: 1976776795}
-  - {fileID: 1120624628}
+  - {fileID: 1502457635}
   - {fileID: 2019688918}
   - {fileID: 1711647078}
   - {fileID: 437763392}

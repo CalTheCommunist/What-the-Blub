@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class GeiserHazardard : MonoBehaviour
 {
-   [SerializeField] private List<GameObject> players = new() { };
+    [SerializeField] private List<GameObject> players = new() { };
     private GameObject PlayerObject;
     private Rigidbody playerRB;
 

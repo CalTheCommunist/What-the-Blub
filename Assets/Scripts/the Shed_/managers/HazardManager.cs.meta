@@ -4,8 +4,8 @@ MonoImporter:
   externalObjects: {}
   serializedVersion: 2
   defaultReferences:
-  - haz_StrongFlow: {fileID: 5806866266793149931, guid: adfdc852a6a9fc245b6238d69d162042, type: 3}
-  - haz_Blowhole: {instanceID: 0}
+  - haz_StrongCurrent: {fileID: 1640868378902559403, guid: adfdc852a6a9fc245b6238d69d162042, type: 3}
+  - haz_Geyser: {fileID: 4785157430751147190, guid: cbe0eda92433ded4095b45e2980c10f9, type: 3}
   - haz_Japanspecial: {instanceID: 0}
   - haz_TheWorm: {instanceID: 0}
   executionOrder: 0
